@@ -1,4 +1,5 @@
 #include "engine.h"
+#include "labs.h"
 #include "store.h"
 #include "studio_code.h"
 #include <cmath>
@@ -7,6 +8,14 @@
 // Automated checks for algorithms, saving and loading, AutoML, the database and the Code Studio template.
 int main(int argc, char** argv) {
     QCoreApplication app(argc, argv);
+    {   // three-class images: each class lights a different row
+        std::vector<std::vector<double>> X; std::vector<int> y;
+        for (int i = 0; i < 60; ++i) { std::vector<double> x(36, 0); for (int c = 0; c < 6; ++c) x[(i % 3) * 12 + c] = 1; X.push_back(x); y.push_back(i % 3); }
+        std::vector<Layer> net = {{LConv, 4}, {LRelu, 0}, {LPool, 0}, {LDense, 8}, {LTanh, 0}, {LGcn, 8}, {LLeaky, 0}};
+        for (int head = 0; head < 3; ++head)
+            if (trainDeep(X, y, 45, 3, net, head, 150, 0.02, 1).find("Accuracy: 1\n") == std::string::npos) { std::puts("FAILED deep"); return 1; }
+        if (qLearn(std::vector<bool>(25, false), 1)[23] != 3) { std::puts("FAILED q-learning"); return 1; }
+    }
     std::string a = "x,colour,y\n", b = a;
     for (int i = 0; i < 60; ++i) {
         std::string x = i % 17 == 3 ? "" : std::to_string(i), c = i % 2 ? "red" : "blue";

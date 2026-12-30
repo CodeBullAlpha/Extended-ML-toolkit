@@ -5,6 +5,7 @@
 #include "chart.h"
 #include "studio.h"
 #include "theme.h"
+#include "labs.h"
 #include "genai/assistant.h"
 #include "genai/context.h"
 
@@ -213,6 +214,26 @@ int main(int argc, char** argv) {
             algo->setCurrentIndex(best->algo); param->setValue(best->param); train->click();   // one final test-set evaluation
         });
         job->start();
+    });
+    tabs.addTab(makeBuilder([&] { return std::make_pair(data, options().features); }), "Network Builder");
+    tabs.addTab(makeQLab(), "Reinforcement");
+    // Convert button: adds a numbered copy of the selected text column.
+    auto* convert = new QPushButton("Convert to numbers"); extra->addWidget(convert);
+    convert->setToolTip("Click a cell in a column, then add a numeric code for each category.");
+    QObject::connect(convert, &QPushButton::clicked, [&] {
+        int c = table->currentColumn(), n = data.cols.size();
+        if (c < 0 || c >= n || !train->isEnabled()) { log->appendPlainText("Click a cell in the column first."); return; }
+        std::string name = data.cols[c] + "_code";
+        if (std::find(data.cols.begin(), data.cols.end(), name) != data.cols.end()) return;
+        std::map<std::string, int> codes; for (auto& r : data.rows) codes[r[c]] = 0;
+        int next = 0; QString map; for (auto& [k, v] : codes) { v = next++; if (next <= 50) map += QString("%1 = %2  ").arg(QString::fromStdString(k)).arg(v); }
+        data.cols.push_back(name); for (auto& r : data.rows) r.push_back(std::to_string(codes[r[c]]));
+        QString title = QString::fromStdString(name);
+        table->setColumnCount(n + 1); table->setHorizontalHeaderItem(n, new QTableWidgetItem(title));
+        for (int r = 0; r < table->rowCount(); ++r) table->setItem(r, n, new QTableWidgetItem(QString::fromStdString(data.rows[r][n])));
+        target->addItem(title);
+        auto* item = new QListWidgetItem(title, features); item->setCheckState(Qt::Unchecked);   // unticked so it cannot leak the answer
+        log->appendPlainText("Added " + title + ": " + map);
     });
     applyTooltips(&tabs);
     tabs.resize(1150, 850);

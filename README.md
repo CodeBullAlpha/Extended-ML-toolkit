@@ -70,3 +70,13 @@ Bayesian search, more than two classes, documentation search (RAG), streaming re
 
 ## Interface
 Dark theme. Hover over any button, drop-down or number box to see what it does.
+
+## Network Builder, CNN, GCN and reinforcement learning
+Add layers in any order (Dense, Conv 3x3, Max pool, GCN, ReLU, Leaky ReLU, Sigmoid, Tanh), then choose a Softmax or KNN output.
+It handles 2 to 50 classes; the target may be text. Input size comes from the ticked numeric features, and the output layer is added for you.
+- CNN: each row must be a square greyscale image stored as pixel columns (e.g. 28 x 28 = 784). Image files cannot be loaded yet.
+- GCN: rows are linked to their 5 most similar rows. Test-row features (not labels) are part of that graph.
+- KNN output: earlier layers train with softmax, then KNN votes using the learned features.
+- Limits: 5000 rows, 1024 features, 12 layers. These networks cannot be saved yet.
+- Reinforcement tab: tabular Q-learning on a 5 x 5 grid.
+"Convert to numbers" adds a `_code` column for the selected column.
