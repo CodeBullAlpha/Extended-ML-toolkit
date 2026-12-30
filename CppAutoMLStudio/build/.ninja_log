@@ -1,9 +1,10 @@
 # ninja log v7
-37	4397	8203245551099074	CMakeFiles/engine_test.dir/tests/engine_test.cpp.obj	9016da8a76a6a895
-32	5155	8203245551053622	CMakeFiles/CppAutoMLStudio.dir/src/genai/provider.cpp.obj	af36e8dbf6d1e597
-19	5593	8203245550921846	CMakeFiles/engine.dir/src/engine.cpp.obj	6b7e14fc37ce7005
-5593	5714	8203245606652085	libengine.a	bba6a2c12cde4ef5
-5714	5864	8203245607863674	engine_test.exe	af3b463036efb8df
-27	6416	8203245551002905	CMakeFiles/CppAutoMLStudio.dir/src/genai/assistant.cpp.obj	f76ae0ac98ef8359
-23	9304	8203245550952337	CMakeFiles/CppAutoMLStudio.dir/src/main.cpp.obj	186dc7a35b018e2a
-9305	9550	8203245643781983	CppAutoMLStudio.exe	e4559482eac101db
+30	2748	8203318774889781	CMakeFiles/engine.dir/src/deep.cpp.obj	ef37af8c78446444
+48	5700	8203318775070496	CMakeFiles/CppAutoMLStudio.dir/src/genai/provider.cpp.obj	22690509041d4329
+25	5979	8203318774839277	CMakeFiles/engine.dir/src/engine.cpp.obj	f3d6abb495c0366f
+5979	6105	8203318834384736	libengine.a	ae5186b2666092e4
+54	6817	8203318775121207	CMakeFiles/engine_test.dir/tests/engine_test.cpp.obj	4bae75c9bc91194d
+43	6955	8203318775009039	CMakeFiles/CppAutoMLStudio.dir/src/genai/assistant.cpp.obj	2f455a77f7018245
+6821	7026	8203318842793915	engine_test.exe	e792e1c194ddcc6f
+38	11117	8203318774973194	CMakeFiles/CppAutoMLStudio.dir/src/main.cpp.obj	5dcbfc9c473260d9
+11118	11363	8203318885778542	CppAutoMLStudio.exe	e4559482eac101db

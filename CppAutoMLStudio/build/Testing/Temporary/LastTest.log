@@ -1,10 +1,10 @@
-Start testing: Dec 30 11:16 South Africa Standard Time
+Start testing: Dec 30 13:04 South Africa Standard Time
 ----------------------------------------------------------
 1/1 Testing: engine
 1/1 Test: engine
-Command: "C:/Users/hemow/OneDrive/Desktop/CppAutoMLStudio/build/engine_test.exe"
-Directory: C:/Users/hemow/OneDrive/Desktop/CppAutoMLStudio/build
-"engine" start time: Dec 30 11:16 South Africa Standard Time
+Command: "C:/Users/hemow/OneDrive/Desktop/Extended ML toolkit/CppAutoMLStudio/build/engine_test.exe"
+Directory: C:/Users/hemow/OneDrive/Desktop/Extended ML toolkit/CppAutoMLStudio/build
+"engine" start time: Dec 30 13:04 South Africa Standard Time
 Output:
 ----------------------------------------------------------
 Epoch [1], Loss: 0.72214
@@ -1807,14 +1807,14 @@ Epoch [297], Loss: 0.121451
 Epoch [298], Loss: 0.121444
 Epoch [299], Loss: 0.121437
 Epoch [300], Loss: 0.12143
-QTemporaryDir: Unable to remove "C:\\Users\\hemow\\AppData\\Local\\Temp\\engine_test-zdPwqU" most likely due to the presence of read-only files.
+QTemporaryDir: Unable to remove "C:\\Users\\hemow\\AppData\\Local\\Temp\\engine_test-zbkHuv" most likely due to the presence of read-only files.
 all tests passed
 <end of output>
-Test time =   1.20 sec
+Test time =   1.43 sec
 ----------------------------------------------------------
 Test Passed.
-"engine" end time: Dec 30 11:16 South Africa Standard Time
+"engine" end time: Dec 30 13:04 South Africa Standard Time
 "engine" time elapsed: 00:00:01
 ----------------------------------------------------------
 
-End testing: Dec 30 11:16 South Africa Standard Time
+End testing: Dec 30 13:04 South Africa Standard Time
